@@ -30,7 +30,7 @@ public function index(Request $request)
             $query->where('name', 'like', '%' . $search . '%');
 
         })
-        ->paginate(5);
+        ->paginate(10);
 
     return view('catalog.categories.index', compact('categories', 'search'));
 }
@@ -42,7 +42,6 @@ public function index(Request $request)
          return view('catalog.categories.create');
     }
 
-    
     //Save the new category into the database
     public function store(Request $request)
 {

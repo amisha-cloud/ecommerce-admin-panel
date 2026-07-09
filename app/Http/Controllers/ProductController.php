@@ -44,7 +44,7 @@ public function index(Request $request)
             $query->where('name', 'like', '%' . $search . '%');
 
         })
-        ->paginate(5);
+        ->paginate(10);
 
     return view('catalog.products.index', compact('products', 'search'));
 }

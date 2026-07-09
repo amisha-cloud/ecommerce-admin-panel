@@ -8,6 +8,15 @@ use App\Models\Category;
 
 class CategoryApiController extends Controller
 {
+//to fetch all
+    public function index()
+    {
+        $categories = Category::all();
+
+        return response()->json($categories, 200);
+    }
+
+//search api
    public function search(Request $request)
 {
     $keyword = $request->keyword;
@@ -15,7 +24,7 @@ class CategoryApiController extends Controller
     // $categories = Category::where('name', 'like', '%' . $keyword . '%')
     //                 ->get();
 
-                    $categories = Category::where('name', 'like', '%' . $request->keyword . '%')
+    $categories = Category::where('name', 'like', '%' . $request->keyword . '%')
     ->orWhere('description', 'like', '%' . $request->keyword . '%')
     ->orWhere('status', 'like', '%' . $request->keyword . '%')
     ->get();
